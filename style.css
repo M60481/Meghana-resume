@@ -1,0 +1,164 @@
+/* ===== Modern Gradient Glass Theme ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a0b2e, #0f3057, #145374);
+  background-size: 300% 300%;
+  animation: bgFlow 10s ease infinite;
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Navigation Bar ===== */
+nav {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 15px 10%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: #00ffe0;
+  transition: width 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover,
+nav a.active {
+  color: #00ffe0;
+}
+
+/* ===== Section Styling ===== */
+section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+section:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+}
+
+h1, h2, h3 {
+  color: #00ffe0;
+  margin-bottom: 10px;
+}
+
+h1 span, h2 span {
+  color: #ffd700;
+}
+
+ul {
+  margin: 15px 0 25px 25px;
+  list-style-type: square;
+}
+
+p, li {
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: linear-gradient(90deg, #00ffe0, #ff008c);
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #ddd;
+  font-size: 0.9em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Special Hover Animation for Links ===== */
+a {
+  transition: all 0.3s ease;
+}
+a:hover {
+  text-shadow: 0 0 8px #00ffe0, 0 0 15px #ff008c;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  section {
+    width: 90%;
+    padding: 25px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
